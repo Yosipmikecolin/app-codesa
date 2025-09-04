@@ -2,15 +2,17 @@
   <input type="text" placeholder="Filtrar por nombre" [(ngModel)]="filtroNombre" />
 
   <ul>
-    <li *ngFor="let persona of personasFiltradas">
+    @for (persona of personasFiltradas; track persona.name) {
+    <li>
       <span>{{ persona.name }}</span>
       <button (click)="consultarEdad(persona.name)">Ver edad</button>
     </li>
+    }
   </ul>
 
-  <div *ngIf="edadSeleccionada !== null">
-    <strong>Edad del seleccionado:</strong> {{ edadSeleccionada }}
-  </div>
-
-  <div *ngIf="edadMaxima !== null"><strong>Edad máxima en listado:</strong> {{ edadMaxima }}</div>
+  @if (edadSeleccionada !== null) {
+  <div><strong>Edad del seleccionado:</strong> {{ edadSeleccionada }}</div>
+  } @if (edadMaxima !== null) {
+  <div><strong>Edad máxima en listado:</strong> {{ edadMaxima }}</div>
+  }
 </div>
