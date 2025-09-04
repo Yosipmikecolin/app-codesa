@@ -1,11 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Person } from '../models/person.model';
 import { PersonaService } from '../services/person.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-persona-list',
   templateUrl: './persona-list.component.html',
   styleUrls: ['./persona-list.component.css'],
+  imports: [CommonModule, FormsModule],
 })
 export class PersonaListComponent implements OnInit {
   @Input() personas: Person[] = [];
